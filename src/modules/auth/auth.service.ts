@@ -1,0 +1,6 @@
+
+
+
+const registerPatient = async()=>{
+
+};
