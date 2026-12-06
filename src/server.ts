@@ -4,7 +4,7 @@ import { prisma } from "./lib/prisma";
 
 const main = async () => {
   try {
-    await prisma.$disconnect();
+    await prisma.$connect();
     console.log('Database connected successfully');
     app.listen(config.port, ()=>{
         console.log(
