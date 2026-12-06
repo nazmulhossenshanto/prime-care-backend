@@ -2,10 +2,15 @@ import dotenv from 'dotenv';
 import path from 'path';
 
 dotenv.config({path : path.join(process.cwd(), '.env')});
+
+const configuredPort = Number(process.env.PORT);
+const port = Number.isInteger(configuredPort) && configuredPort > 0 && configuredPort < 65536
+  ? configuredPort
+  : 3000;
  
 export default {
   node_env: process.env.NODE_ENV,
-  port: process.env.PORT,
+  port,
   database_url: process.env.DATABASE_URL!,
   backend_url: process.env.BACKEND_URL,
     frontend_url: process.env.FRONTEND_URL,
