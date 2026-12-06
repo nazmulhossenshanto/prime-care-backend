@@ -1,0 +1,52 @@
+import { NextFunction, Request, Response } from "express";
+import { catchAsync } from "../../utils/catchAsync";
+import { AuthService } from "./auth.service";
+import { sendResponse } from "../../utils/sendResponse";
+import httpStatus from 'http-status';
+
+
+
+// const registerPatient = catchAsync(
+//   async (req: Request, res: Response, next: NextFunction) => {
+//     const result = await AuthService.registerPatient();
+//     sendResponse(res, {
+//       success: true,
+//       statusCode: httpStatus.CREATED,
+//       message: "Patient registered successfully!",
+//       data: result,
+//     });
+//   },
+// );
+
+const registerPatient = catchAsync(async(req: Request, res: Response, next: NextFunction)=>{
+    const payload = req.body;
+    const { user, patient, accessToken, refreshToken } = await AuthService.registerPatient(payload);
+
+    res.cookie("accessToken", accessToken, {
+        httpOnly: true,
+        secure: false,
+        sameSite: "none", 
+        maxAge : 1000 * 60 * 60 *24 // 1 day
+    });
+    res.cookie("refreshToken", refreshToken, {
+        httpOnly: true,
+        secure: false,
+        sameSite: "none", 
+        maxAge : 1000 * 60 * 60 *24 * 7 // 7 day
+    });
+
+
+    sendResponse(res, {
+      success: true,
+      statusCode: httpStatus.CREATED,
+      message: "Patient registered successfully!",
+      data: { user, patient, accessToken, refreshToken },
+    });
+})
+
+
+
+
+export const AuthController = {
+    registerPatient
+}

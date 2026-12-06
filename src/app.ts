@@ -3,8 +3,8 @@ import cors from 'cors'
 import config from './config';
 import cookieParser from 'cookie-parser';
 import httpStatus from 'http-status'
-import { notFound } from './middleware/notFound';
-import { AuthRoutes } from './module/auth/auth.service';
+import { notFound } from './middleware/notFound'; 
+import { AuthRoutes } from './modules/auth/auth.routes';
 const app : Application = express();
 app.use(cors({
     origin: config.frontend_url,
