@@ -25,7 +25,8 @@ app.use(cookieParser());
 app.get("/", (req, res) => {
   res.status(httpStatus.OK).json({
     success: true,
-    message: "Prime care server is running 😊",
+    statusCode: httpStatus.OK,
+    message: "Prime care server is running... 😊",
   });
 });
 
