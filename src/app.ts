@@ -4,6 +4,7 @@ import config from './config';
 import cookieParser from 'cookie-parser';
 import httpStatus from 'http-status'
 import { notFound } from './middleware/notFound'; 
+import { AuthRoutes } from './modules/auth/auth.routes';
 const app : Application = express();
 app.use(cors({
     origin: config.frontend_url,
@@ -19,6 +20,10 @@ app.use(express.urlencoded({extended: true}));
 // Middleware to parse JSON bodies
 app.use(express.json());
 app.use(cookieParser());
+
+// auth route 
+
+app.use('/api/v1/auth', AuthRoutes)
  
 
 // Basic Route
