@@ -1,6 +1,6 @@
 import bcrypt from "bcryptjs";
 import { prisma } from "../../lib/prisma";
-import { IRegisterPatientPayload } from "./auth.interface";
+import { ILoginUser, IRegisterPatientPayload } from "./auth.interface";
 import config from "../../config"; 
 import { jwtUtils } from "../../utils/jwt";
 import { SignOptions } from "jsonwebtoken";
@@ -57,10 +57,48 @@ const registerPatient = async(payload: IRegisterPatientPayload)=>{
 
 
 
+};
+
+const loginUser  = async(payload: ILoginUser)=>{
+    const {password} = payload;
+    const email = payload.email.trim().toLowerCase();
+    const user = await prisma.user.findUnique({
+        where: {
+            email: email
+        }
+    });
+
+    if(!user){
+        throw new Error("Error not found!")
+    };
+    if(user.status === "BLOCKED"){
+        throw new Error("User is blocked. Please contact to the support.")
+    };
+
+            if(user.isDeleted || user.status === "DELETED"){
+                throw new Error("User is deleted.")
+            }
+            const isPasswordMatched = await bcrypt.compare(password, user.password);
+            if(!isPasswordMatched){
+                throw new Error("Invalid credentials!")
+            }
+            const jwtPayload = {
+                userId : user.id,
+                name: user.name,
+                email: user.email,
+                role : user.role
+            };
+
+            const accessToken = jwtUtils.createToken(jwtPayload, config.jwt_access_secret, config.jwt_access_expires_in as SignOptions);
+            const refreshToken = jwtUtils.createToken(jwtPayload, config.jwt_refresh_secret, config.jwt_refresh_expires_in as SignOptions);
+
+            return {accessToken, refreshToken}
+
 }
 
 
 
 export const AuthService = {
-    registerPatient
+    registerPatient,
+    loginUser
 }
