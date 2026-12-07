@@ -87,12 +87,26 @@ const loginUser = catchAsync(
 );
 
 
-
+const refreshToken = catchAsync(async (req: Request, res : Response, next: NextFunction)=>{
+    if(!req.cookies.refreshToken){
+        throw new Error("Refresh token is missing!")
+    };
+    const { accessToken, refreshToken } = await AuthService.refreshToken(
+      req.cookies.refreshToken,
+    );
+    sendResponse(res, {
+      success: true,
+      statusCode: httpStatus.CREATED,
+      message: "Created accessToken by refreshToken",
+      data: { accessToken, refreshToken },
+    });
+})
 
 
 
 export const AuthController = {
     registerPatient,
     loginUser,
-    getMe
+    getMe,
+    refreshToken
 }

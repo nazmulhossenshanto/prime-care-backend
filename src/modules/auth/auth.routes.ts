@@ -8,6 +8,6 @@ const router = Router();
 router.post('/register', AuthController.registerPatient);
 router.post('/login', AuthController.loginUser)
 router.get('/me', auth(Role.ADMIN, Role.SUPER_ADMIN, Role.DOCTOR, Role.PATIENT), AuthController.getMe)
-
+router.post('/refrest-token', AuthController.refreshToken)
 
 export const AuthRoutes: ReturnType<typeof Router> = router;
