@@ -1,6 +1,6 @@
 import bcrypt from "bcryptjs";
 import { prisma } from "../../lib/prisma";
-import { ILoginUser, IRegisterPatientPayload } from "./auth.interface";
+import { ILoginUser, IRegisterPatientPayload, IRequestUser } from "./auth.interface";
 import config from "../../config"; 
 import { jwtUtils } from "../../utils/jwt";
 import { SignOptions } from "jsonwebtoken";
@@ -94,11 +94,39 @@ const loginUser  = async(payload: ILoginUser)=>{
 
             return {accessToken, refreshToken}
 
+};
+
+const getMe = async (user : IRequestUser)=>{
+    const {userId} = user;
+    const isUserExists = await prisma.user.findUnique({
+        where: {
+            id: userId
+        },
+        include: {
+            patient: true
+        },
+        omit: {
+            password: true
+        }
+    });
+
+    if(!isUserExists){
+        throw new Error("User not found!")
+    };
+    if(isUserExists.status === "BLOCKED"){
+        throw new Error("User is blocked. Please contact to the support.")
+    }
+    if(isUserExists.isDeleted || isUserExists.status === "DELETED"){
+        throw new Error("User is deleted.")
+    };
+
+    return isUserExists;
 }
 
 
 
 export const AuthService = {
     registerPatient,
-    loginUser
+    loginUser,
+    getMe
 }

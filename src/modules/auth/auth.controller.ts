@@ -3,6 +3,7 @@ import { catchAsync } from "../../utils/catchAsync";
 import { AuthService } from "./auth.service";
 import { sendResponse } from "../../utils/sendResponse";
 import httpStatus from 'http-status';
+import { IRequestUser } from "./auth.interface";
 
 
 
@@ -69,11 +70,29 @@ const loginUser = catchAsync(
   },
 );
 
+ const getMe = catchAsync(
+  async (req: Request, res: Response, next: NextFunction) => {
+    const user = req.user as unknown as IRequestUser;
+    if(!user){
+        throw new Error("User information is missing in the requst!")
+    }
+    const result = await AuthService.getMe(user);
+    sendResponse(res, {
+      success: true,
+      statusCode: httpStatus.OK,
+      message: "User profile retrived successfully!",
+      data: result,
+    });
+  },
+);
+
+
 
 
 
 
 export const AuthController = {
     registerPatient,
-    loginUser
+    loginUser,
+    getMe
 }
