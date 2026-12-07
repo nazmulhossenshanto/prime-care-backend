@@ -31,9 +31,9 @@ npx prisma skills sync
 import service from "./service.ts";
 
 Bun.serve({
-  port: service.port(),
-  hostname: "0.0.0.0",
-  fetch: () => new Response("ok"),
+	port: service.port(),
+	hostname: "0.0.0.0",
+	fetch: () => new Response("ok"),
 });
 ```
 
@@ -43,9 +43,9 @@ import node from "@prisma/composer/node";
 import { compute } from "@prisma/composer-prisma-cloud";
 
 export default compute({
-  name: "web",
-  deps: {},
-  build: node({ module: import.meta.url, entry: "../dist/server.mjs" }),
+	name: "web",
+	deps: {},
+	build: node({ module: import.meta.url, entry: "../dist/server.mjs" }),
 });
 ```
 
@@ -55,7 +55,7 @@ import { module } from "@prisma/composer";
 import web from "./src/service.ts";
 
 export default module("my-app", ({ provision }) => {
-  provision(web);
+	provision(web);
 });
 ```
 
@@ -63,14 +63,17 @@ export default module("my-app", ({ provision }) => {
 // prisma.config.ts
 import { defineConfig as composer } from "@prisma/composer/config";
 import { nodeBuild } from "@prisma/composer/node/control";
-import { prismaCloud, prismaState } from "@prisma/composer-prisma-cloud/control";
+import {
+	prismaCloud,
+	prismaState,
+} from "@prisma/composer-prisma-cloud/control";
 import { definePrismaConfig } from "prisma/config";
 
 export default definePrismaConfig({
-  composer: composer({
-    extensions: [prismaCloud({ region: "us-east-1" }), nodeBuild()],
-    state: prismaState(),
-  }),
+	composer: composer({
+		extensions: [prismaCloud({ region: "us-east-1" }), nodeBuild()],
+		state: prismaState(),
+	}),
 });
 ```
 
@@ -78,9 +81,9 @@ And a build script in `package.json` that produces the file `entry` points at:
 
 ```json
 {
-  "scripts": {
-    "build": "bun build src/server.ts --target=bun --outfile dist/server.mjs"
-  }
+	"scripts": {
+		"build": "bun build src/server.ts --target=bun --outfile dist/server.mjs"
+	}
 }
 ```
 
@@ -112,9 +115,9 @@ import node from "@prisma/composer/node";
 import { compute, rawPostgres } from "@prisma/composer-prisma-cloud";
 
 export default compute({
-  name: "api",
-  deps: { db: rawPostgres() },
-  build: node({ module: import.meta.url, entry: "../dist/server.mjs" }),
+	name: "api",
+	deps: { db: rawPostgres() },
+	build: node({ module: import.meta.url, entry: "../dist/server.mjs" }),
 });
 ```
 
@@ -125,8 +128,8 @@ import { rawPostgres } from "@prisma/composer-prisma-cloud";
 import api from "./src/service.ts";
 
 export default module("my-app", ({ provision }) => {
-  const db = provision(rawPostgres({ name: "database" }));
-  provision(api, { deps: { db } });
+	const db = provision(rawPostgres({ name: "database" }));
+	provision(api, { deps: { db } });
 });
 ```
 
@@ -152,16 +155,16 @@ Composer services do not read `process.env`. Declare the service's configuration
 
 ## Porting From `prisma.compute.ts`
 
-| `prisma.compute.ts` field | Composer equivalent |
-|---------------------------|---------------------|
-| `app.name` / `apps.<key>` | `compute({ name })`; the root module name is the project name |
-| `framework`, `build.command` | Your own `build` script, run before `deploy` |
-| `entry`, `build.outputDirectory`, `build.entrypoint` | `node({ module, entry })` or `node({ module, dir, entry })` pointing at built output, or `nextjs({ module, appDir })` |
-| `httpPort` | Removed. Listen on `service.port()` |
-| `env` file | Platform env vars through `project env add --file`, bound with `envParam`/`envSecret`; a database becomes a declared dependency |
-| `region` | `prismaCloud({ region })`, used only when the first deploy creates the project |
-| `apps` (monorepo) | One `compute()` per deployable app, all provisioned in one `module.ts` |
-| `--branch <name>` on deploy | `deploy --stage <name>` |
+| `prisma.compute.ts` field                            | Composer equivalent                                                                                                             |
+| ---------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| `app.name` / `apps.<key>`                            | `compute({ name })`; the root module name is the project name                                                                   |
+| `framework`, `build.command`                         | Your own `build` script, run before `deploy`                                                                                    |
+| `entry`, `build.outputDirectory`, `build.entrypoint` | `node({ module, entry })` or `node({ module, dir, entry })` pointing at built output, or `nextjs({ module, appDir })`           |
+| `httpPort`                                           | Removed. Listen on `service.port()`                                                                                             |
+| `env` file                                           | Platform env vars through `project env add --file`, bound with `envParam`/`envSecret`; a database becomes a declared dependency |
+| `region`                                             | `prismaCloud({ region })`, used only when the first deploy creates the project                                                  |
+| `apps` (monorepo)                                    | One `compute()` per deployable app, all provisioned in one `module.ts`                                                          |
+| `--branch <name>` on deploy                          | `deploy --stage <name>`                                                                                                         |
 
 Then delete `prisma.compute.ts`, the `compute:deploy` script, and the `@prisma/compute-sdk` dev dependency if nothing else imports it. `.prisma/cli/state.json` from the old CLI is no longer used.
 
@@ -172,7 +175,7 @@ Then delete `prisma.compute.ts`, the `compute:deploy` script, and the `@prisma/c
 import { defineComputeConfig } from "@prisma/compute-sdk/config";
 
 export default defineComputeConfig({
-  app: { framework: "hono", entry: "src/index.ts", httpPort: 8080 },
+	app: { framework: "hono", entry: "src/index.ts", httpPort: 8080 },
 });
 ```
 
