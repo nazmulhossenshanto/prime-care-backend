@@ -187,7 +187,7 @@ const refreshToken = async (token: string) => {
 };
 
 const googleLogin = async (payload: IGoogleLoginPayload) => {
-	let googleIdTokenPayload: TokenPayload | null | undefined = null;
+	let googleIdTokenPayload: GoogleIdTokenPayload | null | undefined = null;
 	try {
 		const token = await googleClient.verifyIdToken({
 			idToken: payload.idToken,
