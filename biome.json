@@ -16,8 +16,8 @@
 		"enabled": true,
 		"rules": {
 			"preset": "recommended",
-			"suspicious" : {
-				"noExplicitAny" : "warn"
+			"suspicious": {
+				"noExplicitAny": "warn"
 			},
 			"complexity": {
 				"noCommaOperator": "info"

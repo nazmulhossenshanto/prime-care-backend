@@ -669,7 +669,9 @@ export const UserScalarFieldEnum = {
 	name: "name",
 	email: "email",
 	password: "password",
-	isVarified: "isVarified",
+	googleId: "googleId",
+	authProvider: "authProvider",
+	emailVerified: "emailVerified",
 	role: "role",
 	status: "status",
 	needPasswordChange: "needPasswordChange",
@@ -745,6 +747,22 @@ export type DateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<
 export type ListDateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<
 	$PrismaModel,
 	"DateTime[]"
+>;
+
+/**
+ * Reference to a field of type 'AuthProvider'
+ */
+export type EnumAuthProviderFieldRefInput<$PrismaModel> = FieldRefInputType<
+	$PrismaModel,
+	"AuthProvider"
+>;
+
+/**
+ * Reference to a field of type 'AuthProvider[]'
+ */
+export type ListEnumAuthProviderFieldRefInput<$PrismaModel> = FieldRefInputType<
+	$PrismaModel,
+	"AuthProvider[]"
 >;
 
 /**

@@ -17,3 +17,7 @@ export interface IRequestUser {
 	email: string;
 	role: Role;
 }
+
+export interface IGoogleLoginPayload {
+	idToken: string;
+}

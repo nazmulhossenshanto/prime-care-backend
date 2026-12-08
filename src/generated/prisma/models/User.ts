@@ -29,7 +29,9 @@ export type UserMinAggregateOutputType = {
 	name: string | null;
 	email: string | null;
 	password: string | null;
-	isVarified: boolean | null;
+	googleId: string | null;
+	authProvider: $Enums.AuthProvider | null;
+	emailVerified: boolean | null;
 	role: $Enums.Role | null;
 	status: $Enums.UserStatus | null;
 	needPasswordChange: boolean | null;
@@ -44,7 +46,9 @@ export type UserMaxAggregateOutputType = {
 	name: string | null;
 	email: string | null;
 	password: string | null;
-	isVarified: boolean | null;
+	googleId: string | null;
+	authProvider: $Enums.AuthProvider | null;
+	emailVerified: boolean | null;
 	role: $Enums.Role | null;
 	status: $Enums.UserStatus | null;
 	needPasswordChange: boolean | null;
@@ -59,7 +63,9 @@ export type UserCountAggregateOutputType = {
 	name: number;
 	email: number;
 	password: number;
-	isVarified: number;
+	googleId: number;
+	authProvider: number;
+	emailVerified: number;
 	role: number;
 	status: number;
 	needPasswordChange: number;
@@ -75,7 +81,9 @@ export type UserMinAggregateInputType = {
 	name?: true;
 	email?: true;
 	password?: true;
-	isVarified?: true;
+	googleId?: true;
+	authProvider?: true;
+	emailVerified?: true;
 	role?: true;
 	status?: true;
 	needPasswordChange?: true;
@@ -90,7 +98,9 @@ export type UserMaxAggregateInputType = {
 	name?: true;
 	email?: true;
 	password?: true;
-	isVarified?: true;
+	googleId?: true;
+	authProvider?: true;
+	emailVerified?: true;
 	role?: true;
 	status?: true;
 	needPasswordChange?: true;
@@ -105,7 +115,9 @@ export type UserCountAggregateInputType = {
 	name?: true;
 	email?: true;
 	password?: true;
-	isVarified?: true;
+	googleId?: true;
+	authProvider?: true;
+	emailVerified?: true;
 	role?: true;
 	status?: true;
 	needPasswordChange?: true;
@@ -199,8 +211,10 @@ export type UserGroupByOutputType = {
 	id: string;
 	name: string;
 	email: string;
-	password: string;
-	isVarified: boolean;
+	password: string | null;
+	googleId: string | null;
+	authProvider: $Enums.AuthProvider;
+	emailVerified: boolean;
 	role: $Enums.Role;
 	status: $Enums.UserStatus;
 	needPasswordChange: boolean;
@@ -233,8 +247,10 @@ export type UserWhereInput = {
 	id?: Prisma.StringFilter<"User"> | string;
 	name?: Prisma.StringFilter<"User"> | string;
 	email?: Prisma.StringFilter<"User"> | string;
-	password?: Prisma.StringFilter<"User"> | string;
-	isVarified?: Prisma.BoolFilter<"User"> | boolean;
+	password?: Prisma.StringNullableFilter<"User"> | string | null;
+	googleId?: Prisma.StringNullableFilter<"User"> | string | null;
+	authProvider?: Prisma.EnumAuthProviderFilter<"User"> | $Enums.AuthProvider;
+	emailVerified?: Prisma.BoolFilter<"User"> | boolean;
 	role?: Prisma.EnumRoleFilter<"User"> | $Enums.Role;
 	status?: Prisma.EnumUserStatusFilter<"User"> | $Enums.UserStatus;
 	needPasswordChange?: Prisma.BoolFilter<"User"> | boolean;
@@ -252,8 +268,10 @@ export type UserOrderByWithRelationInput = {
 	id?: Prisma.SortOrder;
 	name?: Prisma.SortOrder;
 	email?: Prisma.SortOrder;
-	password?: Prisma.SortOrder;
-	isVarified?: Prisma.SortOrder;
+	password?: Prisma.SortOrderInput | Prisma.SortOrder;
+	googleId?: Prisma.SortOrderInput | Prisma.SortOrder;
+	authProvider?: Prisma.SortOrder;
+	emailVerified?: Prisma.SortOrder;
 	role?: Prisma.SortOrder;
 	status?: Prisma.SortOrder;
 	needPasswordChange?: Prisma.SortOrder;
@@ -268,12 +286,14 @@ export type UserWhereUniqueInput = Prisma.AtLeast<
 	{
 		id?: string;
 		email?: string;
+		googleId?: string;
 		AND?: Prisma.UserWhereInput | Prisma.UserWhereInput[];
 		OR?: Prisma.UserWhereInput[];
 		NOT?: Prisma.UserWhereInput | Prisma.UserWhereInput[];
 		name?: Prisma.StringFilter<"User"> | string;
-		password?: Prisma.StringFilter<"User"> | string;
-		isVarified?: Prisma.BoolFilter<"User"> | boolean;
+		password?: Prisma.StringNullableFilter<"User"> | string | null;
+		authProvider?: Prisma.EnumAuthProviderFilter<"User"> | $Enums.AuthProvider;
+		emailVerified?: Prisma.BoolFilter<"User"> | boolean;
 		role?: Prisma.EnumRoleFilter<"User"> | $Enums.Role;
 		status?: Prisma.EnumUserStatusFilter<"User"> | $Enums.UserStatus;
 		needPasswordChange?: Prisma.BoolFilter<"User"> | boolean;
@@ -286,15 +306,17 @@ export type UserWhereUniqueInput = Prisma.AtLeast<
 			Prisma.PatientWhereInput
 		> | null;
 	},
-	"id" | "email"
+	"id" | "email" | "googleId"
 >;
 
 export type UserOrderByWithAggregationInput = {
 	id?: Prisma.SortOrder;
 	name?: Prisma.SortOrder;
 	email?: Prisma.SortOrder;
-	password?: Prisma.SortOrder;
-	isVarified?: Prisma.SortOrder;
+	password?: Prisma.SortOrderInput | Prisma.SortOrder;
+	googleId?: Prisma.SortOrderInput | Prisma.SortOrder;
+	authProvider?: Prisma.SortOrder;
+	emailVerified?: Prisma.SortOrder;
 	role?: Prisma.SortOrder;
 	status?: Prisma.SortOrder;
 	needPasswordChange?: Prisma.SortOrder;
@@ -318,8 +340,12 @@ export type UserScalarWhereWithAggregatesInput = {
 	id?: Prisma.StringWithAggregatesFilter<"User"> | string;
 	name?: Prisma.StringWithAggregatesFilter<"User"> | string;
 	email?: Prisma.StringWithAggregatesFilter<"User"> | string;
-	password?: Prisma.StringWithAggregatesFilter<"User"> | string;
-	isVarified?: Prisma.BoolWithAggregatesFilter<"User"> | boolean;
+	password?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null;
+	googleId?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null;
+	authProvider?:
+		| Prisma.EnumAuthProviderWithAggregatesFilter<"User">
+		| $Enums.AuthProvider;
+	emailVerified?: Prisma.BoolWithAggregatesFilter<"User"> | boolean;
 	role?: Prisma.EnumRoleWithAggregatesFilter<"User"> | $Enums.Role;
 	status?:
 		| Prisma.EnumUserStatusWithAggregatesFilter<"User">
@@ -339,8 +365,10 @@ export type UserCreateInput = {
 	id?: string;
 	name: string;
 	email: string;
-	password: string;
-	isVarified?: boolean;
+	password?: string | null;
+	googleId?: string | null;
+	authProvider?: $Enums.AuthProvider;
+	emailVerified?: boolean;
 	role?: $Enums.Role;
 	status?: $Enums.UserStatus;
 	needPasswordChange?: boolean;
@@ -355,8 +383,10 @@ export type UserUncheckedCreateInput = {
 	id?: string;
 	name: string;
 	email: string;
-	password: string;
-	isVarified?: boolean;
+	password?: string | null;
+	googleId?: string | null;
+	authProvider?: $Enums.AuthProvider;
+	emailVerified?: boolean;
 	role?: $Enums.Role;
 	status?: $Enums.UserStatus;
 	needPasswordChange?: boolean;
@@ -371,8 +401,12 @@ export type UserUpdateInput = {
 	id?: Prisma.StringFieldUpdateOperationsInput | string;
 	name?: Prisma.StringFieldUpdateOperationsInput | string;
 	email?: Prisma.StringFieldUpdateOperationsInput | string;
-	password?: Prisma.StringFieldUpdateOperationsInput | string;
-	isVarified?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+	password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+	googleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+	authProvider?:
+		| Prisma.EnumAuthProviderFieldUpdateOperationsInput
+		| $Enums.AuthProvider;
+	emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean;
 	role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role;
 	status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus;
 	needPasswordChange?: Prisma.BoolFieldUpdateOperationsInput | boolean;
@@ -391,8 +425,12 @@ export type UserUncheckedUpdateInput = {
 	id?: Prisma.StringFieldUpdateOperationsInput | string;
 	name?: Prisma.StringFieldUpdateOperationsInput | string;
 	email?: Prisma.StringFieldUpdateOperationsInput | string;
-	password?: Prisma.StringFieldUpdateOperationsInput | string;
-	isVarified?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+	password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+	googleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+	authProvider?:
+		| Prisma.EnumAuthProviderFieldUpdateOperationsInput
+		| $Enums.AuthProvider;
+	emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean;
 	role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role;
 	status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus;
 	needPasswordChange?: Prisma.BoolFieldUpdateOperationsInput | boolean;
@@ -411,8 +449,10 @@ export type UserCreateManyInput = {
 	id?: string;
 	name: string;
 	email: string;
-	password: string;
-	isVarified?: boolean;
+	password?: string | null;
+	googleId?: string | null;
+	authProvider?: $Enums.AuthProvider;
+	emailVerified?: boolean;
 	role?: $Enums.Role;
 	status?: $Enums.UserStatus;
 	needPasswordChange?: boolean;
@@ -426,8 +466,12 @@ export type UserUpdateManyMutationInput = {
 	id?: Prisma.StringFieldUpdateOperationsInput | string;
 	name?: Prisma.StringFieldUpdateOperationsInput | string;
 	email?: Prisma.StringFieldUpdateOperationsInput | string;
-	password?: Prisma.StringFieldUpdateOperationsInput | string;
-	isVarified?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+	password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+	googleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+	authProvider?:
+		| Prisma.EnumAuthProviderFieldUpdateOperationsInput
+		| $Enums.AuthProvider;
+	emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean;
 	role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role;
 	status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus;
 	needPasswordChange?: Prisma.BoolFieldUpdateOperationsInput | boolean;
@@ -445,8 +489,12 @@ export type UserUncheckedUpdateManyInput = {
 	id?: Prisma.StringFieldUpdateOperationsInput | string;
 	name?: Prisma.StringFieldUpdateOperationsInput | string;
 	email?: Prisma.StringFieldUpdateOperationsInput | string;
-	password?: Prisma.StringFieldUpdateOperationsInput | string;
-	isVarified?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+	password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+	googleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+	authProvider?:
+		| Prisma.EnumAuthProviderFieldUpdateOperationsInput
+		| $Enums.AuthProvider;
+	emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean;
 	role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role;
 	status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus;
 	needPasswordChange?: Prisma.BoolFieldUpdateOperationsInput | boolean;
@@ -470,7 +518,9 @@ export type UserCountOrderByAggregateInput = {
 	name?: Prisma.SortOrder;
 	email?: Prisma.SortOrder;
 	password?: Prisma.SortOrder;
-	isVarified?: Prisma.SortOrder;
+	googleId?: Prisma.SortOrder;
+	authProvider?: Prisma.SortOrder;
+	emailVerified?: Prisma.SortOrder;
 	role?: Prisma.SortOrder;
 	status?: Prisma.SortOrder;
 	needPasswordChange?: Prisma.SortOrder;
@@ -485,7 +535,9 @@ export type UserMaxOrderByAggregateInput = {
 	name?: Prisma.SortOrder;
 	email?: Prisma.SortOrder;
 	password?: Prisma.SortOrder;
-	isVarified?: Prisma.SortOrder;
+	googleId?: Prisma.SortOrder;
+	authProvider?: Prisma.SortOrder;
+	emailVerified?: Prisma.SortOrder;
 	role?: Prisma.SortOrder;
 	status?: Prisma.SortOrder;
 	needPasswordChange?: Prisma.SortOrder;
@@ -500,7 +552,9 @@ export type UserMinOrderByAggregateInput = {
 	name?: Prisma.SortOrder;
 	email?: Prisma.SortOrder;
 	password?: Prisma.SortOrder;
-	isVarified?: Prisma.SortOrder;
+	googleId?: Prisma.SortOrder;
+	authProvider?: Prisma.SortOrder;
+	emailVerified?: Prisma.SortOrder;
 	role?: Prisma.SortOrder;
 	status?: Prisma.SortOrder;
 	needPasswordChange?: Prisma.SortOrder;
@@ -536,6 +590,10 @@ export type UserUpdateOneRequiredWithoutPatientNestedInput = {
 	>;
 };
 
+export type EnumAuthProviderFieldUpdateOperationsInput = {
+	set?: $Enums.AuthProvider;
+};
+
 export type EnumRoleFieldUpdateOperationsInput = {
 	set?: $Enums.Role;
 };
@@ -548,8 +606,10 @@ export type UserCreateWithoutPatientInput = {
 	id?: string;
 	name: string;
 	email: string;
-	password: string;
-	isVarified?: boolean;
+	password?: string | null;
+	googleId?: string | null;
+	authProvider?: $Enums.AuthProvider;
+	emailVerified?: boolean;
 	role?: $Enums.Role;
 	status?: $Enums.UserStatus;
 	needPasswordChange?: boolean;
@@ -563,8 +623,10 @@ export type UserUncheckedCreateWithoutPatientInput = {
 	id?: string;
 	name: string;
 	email: string;
-	password: string;
-	isVarified?: boolean;
+	password?: string | null;
+	googleId?: string | null;
+	authProvider?: $Enums.AuthProvider;
+	emailVerified?: boolean;
 	role?: $Enums.Role;
 	status?: $Enums.UserStatus;
 	needPasswordChange?: boolean;
@@ -606,8 +668,12 @@ export type UserUpdateWithoutPatientInput = {
 	id?: Prisma.StringFieldUpdateOperationsInput | string;
 	name?: Prisma.StringFieldUpdateOperationsInput | string;
 	email?: Prisma.StringFieldUpdateOperationsInput | string;
-	password?: Prisma.StringFieldUpdateOperationsInput | string;
-	isVarified?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+	password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+	googleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+	authProvider?:
+		| Prisma.EnumAuthProviderFieldUpdateOperationsInput
+		| $Enums.AuthProvider;
+	emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean;
 	role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role;
 	status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus;
 	needPasswordChange?: Prisma.BoolFieldUpdateOperationsInput | boolean;
@@ -625,8 +691,12 @@ export type UserUncheckedUpdateWithoutPatientInput = {
 	id?: Prisma.StringFieldUpdateOperationsInput | string;
 	name?: Prisma.StringFieldUpdateOperationsInput | string;
 	email?: Prisma.StringFieldUpdateOperationsInput | string;
-	password?: Prisma.StringFieldUpdateOperationsInput | string;
-	isVarified?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+	password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+	googleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+	authProvider?:
+		| Prisma.EnumAuthProviderFieldUpdateOperationsInput
+		| $Enums.AuthProvider;
+	emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean;
 	role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role;
 	status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus;
 	needPasswordChange?: Prisma.BoolFieldUpdateOperationsInput | boolean;
@@ -649,7 +719,9 @@ export type UserSelect<
 		name?: boolean;
 		email?: boolean;
 		password?: boolean;
-		isVarified?: boolean;
+		googleId?: boolean;
+		authProvider?: boolean;
+		emailVerified?: boolean;
 		role?: boolean;
 		status?: boolean;
 		needPasswordChange?: boolean;
@@ -671,7 +743,9 @@ export type UserSelectCreateManyAndReturn<
 		name?: boolean;
 		email?: boolean;
 		password?: boolean;
-		isVarified?: boolean;
+		googleId?: boolean;
+		authProvider?: boolean;
+		emailVerified?: boolean;
 		role?: boolean;
 		status?: boolean;
 		needPasswordChange?: boolean;
@@ -692,7 +766,9 @@ export type UserSelectUpdateManyAndReturn<
 		name?: boolean;
 		email?: boolean;
 		password?: boolean;
-		isVarified?: boolean;
+		googleId?: boolean;
+		authProvider?: boolean;
+		emailVerified?: boolean;
 		role?: boolean;
 		status?: boolean;
 		needPasswordChange?: boolean;
@@ -709,7 +785,9 @@ export type UserSelectScalar = {
 	name?: boolean;
 	email?: boolean;
 	password?: boolean;
-	isVarified?: boolean;
+	googleId?: boolean;
+	authProvider?: boolean;
+	emailVerified?: boolean;
 	role?: boolean;
 	status?: boolean;
 	needPasswordChange?: boolean;
@@ -727,7 +805,9 @@ export type UserOmit<
 	| "name"
 	| "email"
 	| "password"
-	| "isVarified"
+	| "googleId"
+	| "authProvider"
+	| "emailVerified"
 	| "role"
 	| "status"
 	| "needPasswordChange"
@@ -765,8 +845,10 @@ export type $UserPayload<
 			id: string;
 			name: string;
 			email: string;
-			password: string;
-			isVarified: boolean;
+			password: string | null;
+			googleId: string | null;
+			authProvider: $Enums.AuthProvider;
+			emailVerified: boolean;
 			role: $Enums.Role;
 			status: $Enums.UserStatus;
 			needPasswordChange: boolean;
@@ -1383,7 +1465,9 @@ export interface UserFieldRefs {
 	readonly name: Prisma.FieldRef<"User", "String">;
 	readonly email: Prisma.FieldRef<"User", "String">;
 	readonly password: Prisma.FieldRef<"User", "String">;
-	readonly isVarified: Prisma.FieldRef<"User", "Boolean">;
+	readonly googleId: Prisma.FieldRef<"User", "String">;
+	readonly authProvider: Prisma.FieldRef<"User", "AuthProvider">;
+	readonly emailVerified: Prisma.FieldRef<"User", "Boolean">;
 	readonly role: Prisma.FieldRef<"User", "Role">;
 	readonly status: Prisma.FieldRef<"User", "UserStatus">;
 	readonly needPasswordChange: Prisma.FieldRef<"User", "Boolean">;
