@@ -25,6 +25,7 @@ export type AggregateUser = {
 }
 
 export type UserMinAggregateOutputType = {
+<<<<<<< Updated upstream
   id: string | null
   name: string | null
   email: string | null
@@ -116,6 +117,110 @@ export type UserCountAggregateInputType = {
   updatedAt?: true
   _all?: true
 }
+=======
+	id: string | null;
+	name: string | null;
+	email: string | null;
+	password: string | null;
+	googleId: string | null;
+	authProvider: $Enums.AuthProvider | null;
+	emailVerified: boolean | null;
+	role: $Enums.Role | null;
+	status: $Enums.UserStatus | null;
+	needPasswordChange: boolean | null;
+	isDeleted: boolean | null;
+	deletedAt: Date | null;
+	createdAt: Date | null;
+	updatedAt: Date | null;
+};
+
+export type UserMaxAggregateOutputType = {
+	id: string | null;
+	name: string | null;
+	email: string | null;
+	password: string | null;
+	googleId: string | null;
+	authProvider: $Enums.AuthProvider | null;
+	emailVerified: boolean | null;
+	role: $Enums.Role | null;
+	status: $Enums.UserStatus | null;
+	needPasswordChange: boolean | null;
+	isDeleted: boolean | null;
+	deletedAt: Date | null;
+	createdAt: Date | null;
+	updatedAt: Date | null;
+};
+
+export type UserCountAggregateOutputType = {
+	id: number;
+	name: number;
+	email: number;
+	password: number;
+	googleId: number;
+	authProvider: number;
+	emailVerified: number;
+	role: number;
+	status: number;
+	needPasswordChange: number;
+	isDeleted: number;
+	deletedAt: number;
+	createdAt: number;
+	updatedAt: number;
+	_all: number;
+};
+
+export type UserMinAggregateInputType = {
+	id?: true;
+	name?: true;
+	email?: true;
+	password?: true;
+	googleId?: true;
+	authProvider?: true;
+	emailVerified?: true;
+	role?: true;
+	status?: true;
+	needPasswordChange?: true;
+	isDeleted?: true;
+	deletedAt?: true;
+	createdAt?: true;
+	updatedAt?: true;
+};
+
+export type UserMaxAggregateInputType = {
+	id?: true;
+	name?: true;
+	email?: true;
+	password?: true;
+	googleId?: true;
+	authProvider?: true;
+	emailVerified?: true;
+	role?: true;
+	status?: true;
+	needPasswordChange?: true;
+	isDeleted?: true;
+	deletedAt?: true;
+	createdAt?: true;
+	updatedAt?: true;
+};
+
+export type UserCountAggregateInputType = {
+	id?: true;
+	name?: true;
+	email?: true;
+	password?: true;
+	googleId?: true;
+	authProvider?: true;
+	emailVerified?: true;
+	role?: true;
+	status?: true;
+	needPasswordChange?: true;
+	isDeleted?: true;
+	deletedAt?: true;
+	createdAt?: true;
+	updatedAt?: true;
+	_all?: true;
+};
+>>>>>>> Stashed changes
 
 export type UserAggregateArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
@@ -190,6 +295,7 @@ export type UserGroupByArgs<ExtArgs extends runtime.Types.Extensions.InternalArg
 }
 
 export type UserGroupByOutputType = {
+<<<<<<< Updated upstream
   id: string
   name: string
   email: string
@@ -220,9 +326,30 @@ export type GetUserGroupByPayload<T extends UserGroupByArgs> = Prisma.PrismaProm
     >
   >
 
+=======
+	id: string;
+	name: string;
+	email: string;
+	password: string | null;
+	googleId: string | null;
+	authProvider: $Enums.AuthProvider;
+	emailVerified: boolean;
+	role: $Enums.Role;
+	status: $Enums.UserStatus;
+	needPasswordChange: boolean;
+	isDeleted: boolean;
+	deletedAt: Date | null;
+	createdAt: Date;
+	updatedAt: Date;
+	_count: UserCountAggregateOutputType | null;
+	_min: UserMinAggregateOutputType | null;
+	_max: UserMaxAggregateOutputType | null;
+};
+>>>>>>> Stashed changes
 
 
 export type UserWhereInput = {
+<<<<<<< Updated upstream
   AND?: Prisma.UserWhereInput | Prisma.UserWhereInput[]
   OR?: Prisma.UserWhereInput[]
   NOT?: Prisma.UserWhereInput | Prisma.UserWhereInput[]
@@ -420,6 +547,274 @@ export type UserUncheckedUpdateManyInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
+=======
+	AND?: Prisma.UserWhereInput | Prisma.UserWhereInput[];
+	OR?: Prisma.UserWhereInput[];
+	NOT?: Prisma.UserWhereInput | Prisma.UserWhereInput[];
+	id?: Prisma.StringFilter<"User"> | string;
+	name?: Prisma.StringFilter<"User"> | string;
+	email?: Prisma.StringFilter<"User"> | string;
+	password?: Prisma.StringNullableFilter<"User"> | string | null;
+	googleId?: Prisma.StringNullableFilter<"User"> | string | null;
+	authProvider?: Prisma.EnumAuthProviderFilter<"User"> | $Enums.AuthProvider;
+	emailVerified?: Prisma.BoolFilter<"User"> | boolean;
+	role?: Prisma.EnumRoleFilter<"User"> | $Enums.Role;
+	status?: Prisma.EnumUserStatusFilter<"User"> | $Enums.UserStatus;
+	needPasswordChange?: Prisma.BoolFilter<"User"> | boolean;
+	isDeleted?: Prisma.BoolFilter<"User"> | boolean;
+	deletedAt?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null;
+	createdAt?: Prisma.DateTimeFilter<"User"> | Date | string;
+	updatedAt?: Prisma.DateTimeFilter<"User"> | Date | string;
+	patient?: Prisma.XOR<
+		Prisma.PatientNullableScalarRelationFilter,
+		Prisma.PatientWhereInput
+	> | null;
+};
+
+export type UserOrderByWithRelationInput = {
+	id?: Prisma.SortOrder;
+	name?: Prisma.SortOrder;
+	email?: Prisma.SortOrder;
+	password?: Prisma.SortOrderInput | Prisma.SortOrder;
+	googleId?: Prisma.SortOrderInput | Prisma.SortOrder;
+	authProvider?: Prisma.SortOrder;
+	emailVerified?: Prisma.SortOrder;
+	role?: Prisma.SortOrder;
+	status?: Prisma.SortOrder;
+	needPasswordChange?: Prisma.SortOrder;
+	isDeleted?: Prisma.SortOrder;
+	deletedAt?: Prisma.SortOrderInput | Prisma.SortOrder;
+	createdAt?: Prisma.SortOrder;
+	updatedAt?: Prisma.SortOrder;
+	patient?: Prisma.PatientOrderByWithRelationInput;
+};
+
+export type UserWhereUniqueInput = Prisma.AtLeast<
+	{
+		id?: string;
+		email?: string;
+		googleId?: string;
+		AND?: Prisma.UserWhereInput | Prisma.UserWhereInput[];
+		OR?: Prisma.UserWhereInput[];
+		NOT?: Prisma.UserWhereInput | Prisma.UserWhereInput[];
+		name?: Prisma.StringFilter<"User"> | string;
+		password?: Prisma.StringNullableFilter<"User"> | string | null;
+		authProvider?: Prisma.EnumAuthProviderFilter<"User"> | $Enums.AuthProvider;
+		emailVerified?: Prisma.BoolFilter<"User"> | boolean;
+		role?: Prisma.EnumRoleFilter<"User"> | $Enums.Role;
+		status?: Prisma.EnumUserStatusFilter<"User"> | $Enums.UserStatus;
+		needPasswordChange?: Prisma.BoolFilter<"User"> | boolean;
+		isDeleted?: Prisma.BoolFilter<"User"> | boolean;
+		deletedAt?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null;
+		createdAt?: Prisma.DateTimeFilter<"User"> | Date | string;
+		updatedAt?: Prisma.DateTimeFilter<"User"> | Date | string;
+		patient?: Prisma.XOR<
+			Prisma.PatientNullableScalarRelationFilter,
+			Prisma.PatientWhereInput
+		> | null;
+	},
+	"id" | "email" | "googleId"
+>;
+
+export type UserOrderByWithAggregationInput = {
+	id?: Prisma.SortOrder;
+	name?: Prisma.SortOrder;
+	email?: Prisma.SortOrder;
+	password?: Prisma.SortOrderInput | Prisma.SortOrder;
+	googleId?: Prisma.SortOrderInput | Prisma.SortOrder;
+	authProvider?: Prisma.SortOrder;
+	emailVerified?: Prisma.SortOrder;
+	role?: Prisma.SortOrder;
+	status?: Prisma.SortOrder;
+	needPasswordChange?: Prisma.SortOrder;
+	isDeleted?: Prisma.SortOrder;
+	deletedAt?: Prisma.SortOrderInput | Prisma.SortOrder;
+	createdAt?: Prisma.SortOrder;
+	updatedAt?: Prisma.SortOrder;
+	_count?: Prisma.UserCountOrderByAggregateInput;
+	_max?: Prisma.UserMaxOrderByAggregateInput;
+	_min?: Prisma.UserMinOrderByAggregateInput;
+};
+
+export type UserScalarWhereWithAggregatesInput = {
+	AND?:
+		| Prisma.UserScalarWhereWithAggregatesInput
+		| Prisma.UserScalarWhereWithAggregatesInput[];
+	OR?: Prisma.UserScalarWhereWithAggregatesInput[];
+	NOT?:
+		| Prisma.UserScalarWhereWithAggregatesInput
+		| Prisma.UserScalarWhereWithAggregatesInput[];
+	id?: Prisma.StringWithAggregatesFilter<"User"> | string;
+	name?: Prisma.StringWithAggregatesFilter<"User"> | string;
+	email?: Prisma.StringWithAggregatesFilter<"User"> | string;
+	password?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null;
+	googleId?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null;
+	authProvider?:
+		| Prisma.EnumAuthProviderWithAggregatesFilter<"User">
+		| $Enums.AuthProvider;
+	emailVerified?: Prisma.BoolWithAggregatesFilter<"User"> | boolean;
+	role?: Prisma.EnumRoleWithAggregatesFilter<"User"> | $Enums.Role;
+	status?:
+		| Prisma.EnumUserStatusWithAggregatesFilter<"User">
+		| $Enums.UserStatus;
+	needPasswordChange?: Prisma.BoolWithAggregatesFilter<"User"> | boolean;
+	isDeleted?: Prisma.BoolWithAggregatesFilter<"User"> | boolean;
+	deletedAt?:
+		| Prisma.DateTimeNullableWithAggregatesFilter<"User">
+		| Date
+		| string
+		| null;
+	createdAt?: Prisma.DateTimeWithAggregatesFilter<"User"> | Date | string;
+	updatedAt?: Prisma.DateTimeWithAggregatesFilter<"User"> | Date | string;
+};
+
+export type UserCreateInput = {
+	id?: string;
+	name: string;
+	email: string;
+	password?: string | null;
+	googleId?: string | null;
+	authProvider?: $Enums.AuthProvider;
+	emailVerified?: boolean;
+	role?: $Enums.Role;
+	status?: $Enums.UserStatus;
+	needPasswordChange?: boolean;
+	isDeleted?: boolean;
+	deletedAt?: Date | string | null;
+	createdAt?: Date | string;
+	updatedAt?: Date | string;
+	patient?: Prisma.PatientCreateNestedOneWithoutUserInput;
+};
+
+export type UserUncheckedCreateInput = {
+	id?: string;
+	name: string;
+	email: string;
+	password?: string | null;
+	googleId?: string | null;
+	authProvider?: $Enums.AuthProvider;
+	emailVerified?: boolean;
+	role?: $Enums.Role;
+	status?: $Enums.UserStatus;
+	needPasswordChange?: boolean;
+	isDeleted?: boolean;
+	deletedAt?: Date | string | null;
+	createdAt?: Date | string;
+	updatedAt?: Date | string;
+	patient?: Prisma.PatientUncheckedCreateNestedOneWithoutUserInput;
+};
+
+export type UserUpdateInput = {
+	id?: Prisma.StringFieldUpdateOperationsInput | string;
+	name?: Prisma.StringFieldUpdateOperationsInput | string;
+	email?: Prisma.StringFieldUpdateOperationsInput | string;
+	password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+	googleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+	authProvider?:
+		| Prisma.EnumAuthProviderFieldUpdateOperationsInput
+		| $Enums.AuthProvider;
+	emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+	role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role;
+	status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus;
+	needPasswordChange?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+	isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+	deletedAt?:
+		| Prisma.NullableDateTimeFieldUpdateOperationsInput
+		| Date
+		| string
+		| null;
+	createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+	updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+	patient?: Prisma.PatientUpdateOneWithoutUserNestedInput;
+};
+
+export type UserUncheckedUpdateInput = {
+	id?: Prisma.StringFieldUpdateOperationsInput | string;
+	name?: Prisma.StringFieldUpdateOperationsInput | string;
+	email?: Prisma.StringFieldUpdateOperationsInput | string;
+	password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+	googleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+	authProvider?:
+		| Prisma.EnumAuthProviderFieldUpdateOperationsInput
+		| $Enums.AuthProvider;
+	emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+	role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role;
+	status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus;
+	needPasswordChange?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+	isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+	deletedAt?:
+		| Prisma.NullableDateTimeFieldUpdateOperationsInput
+		| Date
+		| string
+		| null;
+	createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+	updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+	patient?: Prisma.PatientUncheckedUpdateOneWithoutUserNestedInput;
+};
+
+export type UserCreateManyInput = {
+	id?: string;
+	name: string;
+	email: string;
+	password?: string | null;
+	googleId?: string | null;
+	authProvider?: $Enums.AuthProvider;
+	emailVerified?: boolean;
+	role?: $Enums.Role;
+	status?: $Enums.UserStatus;
+	needPasswordChange?: boolean;
+	isDeleted?: boolean;
+	deletedAt?: Date | string | null;
+	createdAt?: Date | string;
+	updatedAt?: Date | string;
+};
+
+export type UserUpdateManyMutationInput = {
+	id?: Prisma.StringFieldUpdateOperationsInput | string;
+	name?: Prisma.StringFieldUpdateOperationsInput | string;
+	email?: Prisma.StringFieldUpdateOperationsInput | string;
+	password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+	googleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+	authProvider?:
+		| Prisma.EnumAuthProviderFieldUpdateOperationsInput
+		| $Enums.AuthProvider;
+	emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+	role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role;
+	status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus;
+	needPasswordChange?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+	isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+	deletedAt?:
+		| Prisma.NullableDateTimeFieldUpdateOperationsInput
+		| Date
+		| string
+		| null;
+	createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+	updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+};
+
+export type UserUncheckedUpdateManyInput = {
+	id?: Prisma.StringFieldUpdateOperationsInput | string;
+	name?: Prisma.StringFieldUpdateOperationsInput | string;
+	email?: Prisma.StringFieldUpdateOperationsInput | string;
+	password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+	googleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+	authProvider?:
+		| Prisma.EnumAuthProviderFieldUpdateOperationsInput
+		| $Enums.AuthProvider;
+	emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+	role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role;
+	status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus;
+	needPasswordChange?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+	isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+	deletedAt?:
+		| Prisma.NullableDateTimeFieldUpdateOperationsInput
+		| Date
+		| string
+		| null;
+	createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+	updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+};
+>>>>>>> Stashed changes
 
 export type UserScalarRelationFilter = {
   is?: Prisma.UserWhereInput
@@ -427,6 +822,7 @@ export type UserScalarRelationFilter = {
 }
 
 export type UserCountOrderByAggregateInput = {
+<<<<<<< Updated upstream
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
   email?: Prisma.SortOrder
@@ -470,6 +866,57 @@ export type UserMinOrderByAggregateInput = {
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
+=======
+	id?: Prisma.SortOrder;
+	name?: Prisma.SortOrder;
+	email?: Prisma.SortOrder;
+	password?: Prisma.SortOrder;
+	googleId?: Prisma.SortOrder;
+	authProvider?: Prisma.SortOrder;
+	emailVerified?: Prisma.SortOrder;
+	role?: Prisma.SortOrder;
+	status?: Prisma.SortOrder;
+	needPasswordChange?: Prisma.SortOrder;
+	isDeleted?: Prisma.SortOrder;
+	deletedAt?: Prisma.SortOrder;
+	createdAt?: Prisma.SortOrder;
+	updatedAt?: Prisma.SortOrder;
+};
+
+export type UserMaxOrderByAggregateInput = {
+	id?: Prisma.SortOrder;
+	name?: Prisma.SortOrder;
+	email?: Prisma.SortOrder;
+	password?: Prisma.SortOrder;
+	googleId?: Prisma.SortOrder;
+	authProvider?: Prisma.SortOrder;
+	emailVerified?: Prisma.SortOrder;
+	role?: Prisma.SortOrder;
+	status?: Prisma.SortOrder;
+	needPasswordChange?: Prisma.SortOrder;
+	isDeleted?: Prisma.SortOrder;
+	deletedAt?: Prisma.SortOrder;
+	createdAt?: Prisma.SortOrder;
+	updatedAt?: Prisma.SortOrder;
+};
+
+export type UserMinOrderByAggregateInput = {
+	id?: Prisma.SortOrder;
+	name?: Prisma.SortOrder;
+	email?: Prisma.SortOrder;
+	password?: Prisma.SortOrder;
+	googleId?: Prisma.SortOrder;
+	authProvider?: Prisma.SortOrder;
+	emailVerified?: Prisma.SortOrder;
+	role?: Prisma.SortOrder;
+	status?: Prisma.SortOrder;
+	needPasswordChange?: Prisma.SortOrder;
+	isDeleted?: Prisma.SortOrder;
+	deletedAt?: Prisma.SortOrder;
+	createdAt?: Prisma.SortOrder;
+	updatedAt?: Prisma.SortOrder;
+};
+>>>>>>> Stashed changes
 
 export type UserCreateNestedOneWithoutPatientInput = {
   create?: Prisma.XOR<Prisma.UserCreateWithoutPatientInput, Prisma.UserUncheckedCreateWithoutPatientInput>
@@ -485,6 +932,10 @@ export type UserUpdateOneRequiredWithoutPatientNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutPatientInput, Prisma.UserUpdateWithoutPatientInput>, Prisma.UserUncheckedUpdateWithoutPatientInput>
 }
 
+export type EnumAuthProviderFieldUpdateOperationsInput = {
+	set?: $Enums.AuthProvider;
+};
+
 export type EnumRoleFieldUpdateOperationsInput = {
   set?: $Enums.Role
 }
@@ -494,6 +945,7 @@ export type EnumUserStatusFieldUpdateOperationsInput = {
 }
 
 export type UserCreateWithoutPatientInput = {
+<<<<<<< Updated upstream
   id?: string
   name: string
   email: string
@@ -522,6 +974,40 @@ export type UserUncheckedCreateWithoutPatientInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
 }
+=======
+	id?: string;
+	name: string;
+	email: string;
+	password?: string | null;
+	googleId?: string | null;
+	authProvider?: $Enums.AuthProvider;
+	emailVerified?: boolean;
+	role?: $Enums.Role;
+	status?: $Enums.UserStatus;
+	needPasswordChange?: boolean;
+	isDeleted?: boolean;
+	deletedAt?: Date | string | null;
+	createdAt?: Date | string;
+	updatedAt?: Date | string;
+};
+
+export type UserUncheckedCreateWithoutPatientInput = {
+	id?: string;
+	name: string;
+	email: string;
+	password?: string | null;
+	googleId?: string | null;
+	authProvider?: $Enums.AuthProvider;
+	emailVerified?: boolean;
+	role?: $Enums.Role;
+	status?: $Enums.UserStatus;
+	needPasswordChange?: boolean;
+	isDeleted?: boolean;
+	deletedAt?: Date | string | null;
+	createdAt?: Date | string;
+	updatedAt?: Date | string;
+};
+>>>>>>> Stashed changes
 
 export type UserCreateOrConnectWithoutPatientInput = {
   where: Prisma.UserWhereUniqueInput
@@ -540,6 +1026,7 @@ export type UserUpdateToOneWithWhereWithoutPatientInput = {
 }
 
 export type UserUpdateWithoutPatientInput = {
+<<<<<<< Updated upstream
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
@@ -660,6 +1147,204 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   }, ExtArgs["result"]["user"]>
   composites: {}
 }
+=======
+	id?: Prisma.StringFieldUpdateOperationsInput | string;
+	name?: Prisma.StringFieldUpdateOperationsInput | string;
+	email?: Prisma.StringFieldUpdateOperationsInput | string;
+	password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+	googleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+	authProvider?:
+		| Prisma.EnumAuthProviderFieldUpdateOperationsInput
+		| $Enums.AuthProvider;
+	emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+	role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role;
+	status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus;
+	needPasswordChange?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+	isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+	deletedAt?:
+		| Prisma.NullableDateTimeFieldUpdateOperationsInput
+		| Date
+		| string
+		| null;
+	createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+	updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+};
+
+export type UserUncheckedUpdateWithoutPatientInput = {
+	id?: Prisma.StringFieldUpdateOperationsInput | string;
+	name?: Prisma.StringFieldUpdateOperationsInput | string;
+	email?: Prisma.StringFieldUpdateOperationsInput | string;
+	password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+	googleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+	authProvider?:
+		| Prisma.EnumAuthProviderFieldUpdateOperationsInput
+		| $Enums.AuthProvider;
+	emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+	role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role;
+	status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus;
+	needPasswordChange?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+	isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+	deletedAt?:
+		| Prisma.NullableDateTimeFieldUpdateOperationsInput
+		| Date
+		| string
+		| null;
+	createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+	updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+};
+
+export type UserSelect<
+	ExtArgs extends
+		runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs,
+> = runtime.Types.Extensions.GetSelect<
+	{
+		id?: boolean;
+		name?: boolean;
+		email?: boolean;
+		password?: boolean;
+		googleId?: boolean;
+		authProvider?: boolean;
+		emailVerified?: boolean;
+		role?: boolean;
+		status?: boolean;
+		needPasswordChange?: boolean;
+		isDeleted?: boolean;
+		deletedAt?: boolean;
+		createdAt?: boolean;
+		updatedAt?: boolean;
+		patient?: boolean | Prisma.User$patientArgs<ExtArgs>;
+	},
+	ExtArgs["result"]["user"]
+>;
+
+export type UserSelectCreateManyAndReturn<
+	ExtArgs extends
+		runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs,
+> = runtime.Types.Extensions.GetSelect<
+	{
+		id?: boolean;
+		name?: boolean;
+		email?: boolean;
+		password?: boolean;
+		googleId?: boolean;
+		authProvider?: boolean;
+		emailVerified?: boolean;
+		role?: boolean;
+		status?: boolean;
+		needPasswordChange?: boolean;
+		isDeleted?: boolean;
+		deletedAt?: boolean;
+		createdAt?: boolean;
+		updatedAt?: boolean;
+	},
+	ExtArgs["result"]["user"]
+>;
+
+export type UserSelectUpdateManyAndReturn<
+	ExtArgs extends
+		runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs,
+> = runtime.Types.Extensions.GetSelect<
+	{
+		id?: boolean;
+		name?: boolean;
+		email?: boolean;
+		password?: boolean;
+		googleId?: boolean;
+		authProvider?: boolean;
+		emailVerified?: boolean;
+		role?: boolean;
+		status?: boolean;
+		needPasswordChange?: boolean;
+		isDeleted?: boolean;
+		deletedAt?: boolean;
+		createdAt?: boolean;
+		updatedAt?: boolean;
+	},
+	ExtArgs["result"]["user"]
+>;
+
+export type UserSelectScalar = {
+	id?: boolean;
+	name?: boolean;
+	email?: boolean;
+	password?: boolean;
+	googleId?: boolean;
+	authProvider?: boolean;
+	emailVerified?: boolean;
+	role?: boolean;
+	status?: boolean;
+	needPasswordChange?: boolean;
+	isDeleted?: boolean;
+	deletedAt?: boolean;
+	createdAt?: boolean;
+	updatedAt?: boolean;
+};
+
+export type UserOmit<
+	ExtArgs extends
+		runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs,
+> = runtime.Types.Extensions.GetOmit<
+	| "id"
+	| "name"
+	| "email"
+	| "password"
+	| "googleId"
+	| "authProvider"
+	| "emailVerified"
+	| "role"
+	| "status"
+	| "needPasswordChange"
+	| "isDeleted"
+	| "deletedAt"
+	| "createdAt"
+	| "updatedAt",
+	ExtArgs["result"]["user"]
+>;
+export type UserInclude<
+	ExtArgs extends
+		runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs,
+> = {
+	patient?: boolean | Prisma.User$patientArgs<ExtArgs>;
+};
+export type UserIncludeCreateManyAndReturn<
+	ExtArgs extends
+		runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs,
+> = {};
+export type UserIncludeUpdateManyAndReturn<
+	ExtArgs extends
+		runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs,
+> = {};
+
+export type $UserPayload<
+	ExtArgs extends
+		runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs,
+> = {
+	name: "User";
+	objects: {
+		patient: Prisma.$PatientPayload<ExtArgs> | null;
+	};
+	scalars: runtime.Types.Extensions.GetPayloadResult<
+		{
+			id: string;
+			name: string;
+			email: string;
+			password: string | null;
+			googleId: string | null;
+			authProvider: $Enums.AuthProvider;
+			emailVerified: boolean;
+			role: $Enums.Role;
+			status: $Enums.UserStatus;
+			needPasswordChange: boolean;
+			isDeleted: boolean;
+			deletedAt: Date | null;
+			createdAt: Date;
+			updatedAt: Date;
+		},
+		ExtArgs["result"]["user"]
+	>;
+	composites: {};
+};
+>>>>>>> Stashed changes
 
 export type UserGetPayload<S extends boolean | null | undefined | UserDefaultArgs> = runtime.Types.Result.GetResult<Prisma.$UserPayload, S>
 
@@ -1081,6 +1766,7 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
  * Fields of the User model
  */
 export interface UserFieldRefs {
+<<<<<<< Updated upstream
   readonly id: Prisma.FieldRef<"User", 'String'>
   readonly name: Prisma.FieldRef<"User", 'String'>
   readonly email: Prisma.FieldRef<"User", 'String'>
@@ -1093,6 +1779,22 @@ export interface UserFieldRefs {
   readonly deletedAt: Prisma.FieldRef<"User", 'DateTime'>
   readonly createdAt: Prisma.FieldRef<"User", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"User", 'DateTime'>
+=======
+	readonly id: Prisma.FieldRef<"User", "String">;
+	readonly name: Prisma.FieldRef<"User", "String">;
+	readonly email: Prisma.FieldRef<"User", "String">;
+	readonly password: Prisma.FieldRef<"User", "String">;
+	readonly googleId: Prisma.FieldRef<"User", "String">;
+	readonly authProvider: Prisma.FieldRef<"User", "AuthProvider">;
+	readonly emailVerified: Prisma.FieldRef<"User", "Boolean">;
+	readonly role: Prisma.FieldRef<"User", "Role">;
+	readonly status: Prisma.FieldRef<"User", "UserStatus">;
+	readonly needPasswordChange: Prisma.FieldRef<"User", "Boolean">;
+	readonly isDeleted: Prisma.FieldRef<"User", "Boolean">;
+	readonly deletedAt: Prisma.FieldRef<"User", "DateTime">;
+	readonly createdAt: Prisma.FieldRef<"User", "DateTime">;
+	readonly updatedAt: Prisma.FieldRef<"User", "DateTime">;
+>>>>>>> Stashed changes
 }
     
 

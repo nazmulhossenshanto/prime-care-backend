@@ -88,6 +88,7 @@ export type PatientScalarFieldEnum = (typeof PatientScalarFieldEnum)[keyof typeo
 
 
 export const UserScalarFieldEnum = {
+<<<<<<< Updated upstream
   id: 'id',
   name: 'name',
   email: 'email',
@@ -103,6 +104,23 @@ export const UserScalarFieldEnum = {
 } as const
 
 export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum]
+=======
+	id: "id",
+	name: "name",
+	email: "email",
+	password: "password",
+	googleId: "googleId",
+	authProvider: "authProvider",
+	emailVerified: "emailVerified",
+	role: "role",
+	status: "status",
+	needPasswordChange: "needPasswordChange",
+	isDeleted: "isDeleted",
+	deletedAt: "deletedAt",
+	createdAt: "createdAt",
+	updatedAt: "updatedAt",
+} as const;
+>>>>>>> Stashed changes
 
 
 export const SortOrder = {

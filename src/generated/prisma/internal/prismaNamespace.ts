@@ -622,6 +622,7 @@ export type PatientScalarFieldEnum = (typeof PatientScalarFieldEnum)[keyof typeo
 
 
 export const UserScalarFieldEnum = {
+<<<<<<< Updated upstream
   id: 'id',
   name: 'name',
   email: 'email',
@@ -637,6 +638,23 @@ export const UserScalarFieldEnum = {
 } as const
 
 export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum]
+=======
+	id: "id",
+	name: "name",
+	email: "email",
+	password: "password",
+	googleId: "googleId",
+	authProvider: "authProvider",
+	emailVerified: "emailVerified",
+	role: "role",
+	status: "status",
+	needPasswordChange: "needPasswordChange",
+	isDeleted: "isDeleted",
+	deletedAt: "deletedAt",
+	createdAt: "createdAt",
+	updatedAt: "updatedAt",
+} as const;
+>>>>>>> Stashed changes
 
 
 export const SortOrder = {
@@ -703,6 +721,22 @@ export type DateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel
 export type ListDateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DateTime[]'>
     
 
+
+/**
+ * Reference to a field of type 'AuthProvider'
+ */
+export type EnumAuthProviderFieldRefInput<$PrismaModel> = FieldRefInputType<
+	$PrismaModel,
+	"AuthProvider"
+>;
+
+/**
+ * Reference to a field of type 'AuthProvider[]'
+ */
+export type ListEnumAuthProviderFieldRefInput<$PrismaModel> = FieldRefInputType<
+	$PrismaModel,
+	"AuthProvider[]"
+>;
 
 /**
  * Reference to a field of type 'Role'

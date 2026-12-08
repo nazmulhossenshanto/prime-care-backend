@@ -104,9 +104,44 @@ const refreshToken = catchAsync(async (req: Request, res : Response, next: NextF
 
 
 
+const googleLogin = catchAsync(
+	async (req: Request, res: Response, next: NextFunction) => {
+		const payload = req.body;
+		const { accessToken, refreshToken } =
+			await AuthService.googleLogin(payload);
+		res.cookie("accessToken", accessToken, {
+			httpOnly: true,
+			secure: false,
+			sameSite: "none",
+			maxAge: 1000 * 60 * 60 * 24, // 1 day
+		});
+		res.cookie("refreshToken", refreshToken, {
+			httpOnly: true,
+			secure: false,
+			sameSite: "none",
+			maxAge: 1000 * 60 * 60 * 24 * 7, // 7 day
+		});
+		sendResponse(res, {
+			success: true,
+			statusCode: httpStatus.CREATED,
+			message: "Google login successfull!",
+			data: { accessToken, refreshToken },
+		});
+	},
+);
+
 export const AuthController = {
+<<<<<<< Updated upstream
     registerPatient,
     loginUser,
     getMe,
     refreshToken
 }
+=======
+	registerPatient,
+	loginUser,
+	getMe,
+	refreshToken,
+	googleLogin,
+};
+>>>>>>> Stashed changes

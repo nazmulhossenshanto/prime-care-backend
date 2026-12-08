@@ -13,8 +13,20 @@ export interface ILoginUser {
 }
 
 export interface IRequestUser {
+<<<<<<< Updated upstream
   userId : string;
   name: string;
   email: string;
   role : Role
 }
+=======
+	userId: string;
+	name: string;
+	email: string;
+	role: Role;
+}
+
+export interface IGoogleLoginPayload {
+	idToken: string;
+}
+>>>>>>> Stashed changes

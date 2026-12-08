@@ -9,6 +9,7 @@ const port = Number.isInteger(configuredPort) && configuredPort > 0 && configure
   : 3000;
  
 export default {
+<<<<<<< Updated upstream
   node_env: process.env.NODE_ENV,
   port,
   database_url: process.env.DATABASE_URL!,
@@ -19,4 +20,17 @@ export default {
     jwt_refresh_secret: process.env.JWT_REFRESH_SECRET!,
     jwt_access_expires_in: process.env.JWT_ACCESS_EXPIRES_IN!,
     jwt_refresh_expires_in: process.env.JWT_REFRESH_EXPIRES_IN!
+=======
+	node_env: process.env.NODE_ENV,
+	port,
+	database_url: process.env.DATABASE_URL!,
+	backend_url: process.env.BACKEND_URL,
+	frontend_url: process.env.FRONTEND_URL,
+	bcrypt_salt_rounds: Number(process.env.BCRYPT_SALT_ROUNDS)!,
+	jwt_access_secret: process.env.JWT_ACCESS_SECRET!,
+	jwt_refresh_secret: process.env.JWT_REFRESH_SECRET!,
+	jwt_access_expires_in: process.env.JWT_ACCESS_EXPIRES_IN!,
+	jwt_refresh_expires_in: process.env.JWT_REFRESH_EXPIRES_IN!,
+	google_client_id: process.env.GOOGLE_CLIENT_ID!,
+>>>>>>> Stashed changes
 };

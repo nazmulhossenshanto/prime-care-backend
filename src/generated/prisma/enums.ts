@@ -34,4 +34,15 @@ export const Gender = {
   OTHER: 'OTHER'
 } as const
 
+<<<<<<< Updated upstream
 export type Gender = (typeof Gender)[keyof typeof Gender]
+=======
+export type Gender = (typeof Gender)[keyof typeof Gender];
+
+export const AuthProvider = {
+	GOOGLE: "GOOGLE",
+	CREDENTIAL: "CREDENTIAL",
+} as const;
+
+export type AuthProvider = (typeof AuthProvider)[keyof typeof AuthProvider];
+>>>>>>> Stashed changes
