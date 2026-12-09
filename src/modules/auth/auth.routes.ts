@@ -13,6 +13,6 @@ router.get(
 	AuthController.getMe,
 );
 router.post("/refrest-token", AuthController.refreshToken);
-router.post("/google-login", AuthController.googleLogin);
+router.post("/google", AuthController.googleLogin);
 
 export const AuthRoutes: ReturnType<typeof Router> = router;

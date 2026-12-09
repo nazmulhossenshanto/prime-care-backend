@@ -1,27 +1,21 @@
 import type { NextFunction, Request, Response } from "express";
 import { catchAsync } from "../../utils/catchAsync";
 import { AuthService } from "./auth.service";
-import { sendResponse } from "../../utils/sendResponse";
-import httpStatus from "http-status";
-import type { IRequestUser } from "./auth.interface";
+import { sendResponse } from "../../utils/sendResponse"; 
+import { PatientRegisterZodSchema } from "./auth.validation";
+import httpStatus from 'http-status'
+import { IRequestUser } from "./auth.interface";
 
-// const registerPatient = catchAsync(
-//   async (req: Request, res: Response, next: NextFunction) => {
-//     const result = await AuthService.registerPatient();
-//     sendResponse(res, {
-//       success: true,
-//       statusCode: httpStatus.CREATED,
-//       message: "Patient registered successfully!",
-//       data: result,
-//     });
-//   },
-// );
 
 const registerPatient = catchAsync(
 	async (req: Request, res: Response, next: NextFunction) => {
-		const payload = req.body;
+		const payload = PatientRegisterZodSchema.safeParse(req.body);
+		console.log(payload.error)
+		if(!payload.success){
+			throw new Error(payload.error.issues[0]?.message)
+		}
 		const { user, patient, accessToken, refreshToken } =
-			await AuthService.registerPatient(payload);
+			await AuthService.registerPatient(payload.data as any);
 
 		res.cookie("accessToken", accessToken, {
 			httpOnly: true,

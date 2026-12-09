@@ -1,20 +1,24 @@
 import bcrypt from "bcryptjs";
+import type { TokenPayload } from "google-auth-library";
+import type { JwtPayload, SignOptions } from "jsonwebtoken";
+
+import config from "../../config";
+import { AuthProvider, Role, UserStatus } from "../../generated/prisma/enums";
+import { googleClient } from "../../lib/googleAuth";
 import { prisma } from "../../lib/prisma";
+import { jwtUtils } from "../../utils/jwt";
 import type {
 	IGoogleLoginPayload,
 	ILoginUser,
 	IRegisterPatientPayload,
 	IRequestUser,
-} from "./auth.interface";
-import config from "../../config";
-import { jwtUtils } from "../../utils/jwt";
-import type { JwtPayload, SignOptions } from "jsonwebtoken";
-import { googleClient } from "../../lib/googleAuth";
-import { AuthProvider, Role, UserStatus } from "../../generated/prisma/enums";
-import type { TokenPayload } from "google-auth-library";
+} from "./auth.interface"; 
+
+
+
 
 const registerPatient = async (payload: IRegisterPatientPayload) => {
-	const { name, password } = payload;
+	const { name, password ,  Patient : patientData} = payload;
 	const email = payload.email.trim().toLowerCase();
 	const isUserExists = await prisma.user.findUnique({
 		where: {
@@ -36,6 +40,7 @@ const registerPatient = async (payload: IRegisterPatientPayload) => {
 				create: {
 					name,
 					email,
+					contactNumber: patientData?.contactNumber || ""
 				},
 			},
 		},
@@ -88,6 +93,9 @@ const loginUser = async (payload: ILoginUser) => {
 
 	if (user.isDeleted || user.status === "DELETED") {
 		throw new Error("User is deleted.");
+	}
+	if(user.password === null && user.googleId !== null){
+		throw new Error("This user has registered account with google. Please try to login with google.")
 	}
 	const isPasswordMatched = await bcrypt.compare(
 		password,
@@ -187,7 +195,7 @@ const refreshToken = async (token: string) => {
 };
 
 const googleLogin = async (payload: IGoogleLoginPayload) => {
-	let googleIdTokenPayload: GoogleIdTokenPayload | null | undefined = null;
+	let googleIdTokenPayload: TokenPayload | null | undefined = null;
 	try {
 		const token = await googleClient.verifyIdToken({
 			idToken: payload.idToken,

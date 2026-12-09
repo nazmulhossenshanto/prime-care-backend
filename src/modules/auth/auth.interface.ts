@@ -1,9 +1,12 @@
-import type { Role } from "../../generated/prisma/enums";
+ 
 
 export interface IRegisterPatientPayload {
-	name: string;
-	email: string;
-	password: string;
+  name: string;
+  email: string;
+  password: string;
+  Patient: {
+    contactNumber?: string;
+  };
 }
 
 export interface ILoginUser {
@@ -15,7 +18,7 @@ export interface IRequestUser {
 	userId: string;
 	name: string;
 	email: string;
-	role: Role;
+	
 }
 
 export interface IGoogleLoginPayload {
